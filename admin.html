@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Administración | Project Zero</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark" id="admin-brand-mark">M</span><span id="admin-brand-name">MEMORIAS USB</span></a>
+      <div class="sidebar-caption">PANEL DE CONTROL</div>
+      <a class="sidebar-link active" href="#dashboard">▦ <span>Resumen</span></a>
+      <a class="sidebar-link" href="#general">⚙ <span>Datos del negocio</span></a>
+      <a class="sidebar-link" href="#services">▤ <span>Servicios</span></a>
+      <a class="sidebar-link" href="#pricing">＄ <span>Precios y calculadora</span></a>
+      <a class="sidebar-link" href="#media">▣ <span id="admin-catalog-nav">Catálogo</span></a>
+      <a class="sidebar-link" href="#announcements">✉ <span>Alertas y mensajes</span></a>
+      <a class="sidebar-link" href="#appearance">✦ <span>Diseño y apariencia</span></a>
+      <a class="sidebar-link" href="index.html">↗ <span>Ver catálogo</span></a>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Panel de administración</div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar"><div><span class="eyebrow">GESTIÓN DEL NEGOCIO</span><h1>Panel de administración</h1></div><button class="button button-ghost button-small" id="logout-button" hidden>Cerrar sesión</button></header>
+
+      <section class="login-card" id="login-panel">
+        <span class="eyebrow">ACCESO PRIVADO</span><h2>Iniciar sesión</h2><p>Entra con la cuenta de administrador creada en Supabase.</p>
+        <form id="login-form">
+          <label>Correo electrónico<input type="email" id="login-email" required autocomplete="username"></label>
+          <label>Contraseña<input type="password" id="login-password" required autocomplete="current-password"></label>
+          <button class="button button-full" type="submit">Entrar al panel</button>
+        </form><div class="form-message" id="login-message"></div>
+      </section>
+
+      <div id="admin-content" hidden>
+        <section class="admin-stats" id="dashboard">
+          <div class="admin-stat"><span>ESTADO DEL CATÁLOGO</span><strong id="catalog-status">Conectado</strong><small>Datos sincronizados en línea</small></div>
+          <div class="admin-stat"><span>SERVICIOS ACTIVOS</span><strong id="active-count">0</strong><small>Visibles para tus clientes</small></div>
+          <div class="admin-stat"><span>MONEDA</span><strong id="current-currency">CUP</strong><small>Configuración de precios</small></div>
+        </section>
+
+        <section class="admin-panel" id="general">
+          <div class="admin-section-title"><div><span class="eyebrow">IDENTIDAD</span><h2>Datos del negocio</h2></div><span class="saved-indicator" id="general-saved"></span></div>
+          <form id="general-form" class="admin-form-grid">
+            <label>Nombre del negocio<input id="business-name" required maxlength="70"></label>
+            <label>Nombre de contacto<input id="contact-person" maxlength="70"></label>
+            <label>Teléfono de contacto<input id="phone" placeholder="+53..."></label>
+            <label>WhatsApp (con código de país)<input id="whatsapp" placeholder="535XXXXXXXX"></label>
+            <label class="full-field">Dirección<textarea id="address" rows="2" maxlength="240" placeholder="Calle, número, localidad..."></textarea></label>
+            <label class="full-field">Texto principal<textarea id="hero-description-admin" rows="2" maxlength="240"></textarea></label>
+            <label class="full-field">Texto de contacto<textarea id="contact-description-admin" rows="2" maxlength="240"></textarea></label>
+            <button class="button" type="submit">Guardar datos del negocio</button>
+          </form>
+        </section>
+
+        <section class="admin-panel" id="pricing">
+          <div class="admin-section-title"><div><span class="eyebrow">CONFIGURACIÓN COMERCIAL</span><h2>Configuración de la calculadora</h2></div></div>
+          <form id="pricing-form" class="admin-form-grid">
+            <label>Precio por GB<input type="number" id="price" min="0" step="0.01" required></label>
+            <label>Moneda<select id="currency"><option value="CUP">CUP</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="MLC">MLC</option></select></label>
+            <label>Precio mínimo (0 = sin mínimo)<input type="number" id="minimum-price" min="0" step="0.01"></label>
+            <label>GB mínimos<input type="number" id="min-gb" min="1" step="1"></label>
+            <label>GB máximos de la calculadora<input type="number" id="max-gb" min="1" step="1"></label>
+            <label>GB con tarifa normal antes de aplicar la tarifa especial<input type="number" id="special-gb" min="1" step="1"></label>
+            <label>Precio especial por GB<input type="number" id="special-price" min="0" step="0.01"></label>
+            <label class="full-field">Texto informativo de la calculadora<textarea id="pricing-note-admin" rows="2"></textarea></label>
+            <button class="button" type="submit">Guardar configuración de la calculadora</button>
+          </form>
+          <p class="admin-hint">Los GB indicados usan el precio normal. Solo los GB adicionales aplican el precio especial.</p>
+        </section>
+
+        <section class="admin-panel" id="services">
+          <div class="admin-section-title"><div><span class="eyebrow">CATÁLOGO</span><h2>Administrar servicios</h2></div><button class="button button-small" id="new-service">+ Añadir servicio</button></div>
+          <div id="services-admin-list" class="services-admin-list"></div>
+          <div class="service-editor" id="service-editor" hidden>
+            <h3 id="service-editor-title">Nuevo servicio</h3>
+            <form id="service-form" class="admin-form-grid">
+              <input type="hidden" id="service-id">
+              <label>Nombre del servicio<input id="service-title" required maxlength="90"></label>
+              <label>Etiqueta / categoría<input id="service-category" maxlength="50" placeholder="Ej. Grabación"></label>
+              <label class="full-field">Descripción<textarea id="service-description" rows="3" maxlength="300"></textarea></label>
+              <label class="full-field">URL de imagen (opcional)<input type="url" id="service-image" placeholder="https://..."></label>
+              <label>Texto del botón<input id="service-button" maxlength="35" value="Consultar"></label>
+              <label>Orden<input type="number" id="service-order" value="0"></label>
+              <label class="checkbox-label"><input type="checkbox" id="service-active" checked> Mostrar en el catálogo</label>
+              <div class="form-actions full-field"><button class="button" type="submit">Guardar servicio</button><button class="button button-ghost" type="button" id="cancel-service">Cancelar</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="media">
+          <div class="admin-section-title"><div><span class="eyebrow">CATÁLOGO AUDIOVISUAL</span><h2 id="admin-media-title">Catálogo</h2></div><button class="button button-small" id="new-media">+ Añadir contenido</button></div>
+          <p class="admin-hint">Añade títulos, portadas, sinopsis, género, año y temporadas/episodios. Usa enlaces públicos HTTPS para las imágenes.</p>
+          <div class="admin-section-title category-heading"><div><span class="eyebrow">CATEGORÍAS</span><h3>Tipos de contenido</h3></div><button class="button button-ghost button-small" id="new-category">+ Añadir categoría</button></div>
+          <div id="categories-admin-list" class="services-admin-list"></div>
+          <div class="service-editor" id="category-editor" hidden>
+            <h3 id="category-editor-title">Nueva categoría</h3>
+            <form id="category-form" class="admin-form-grid">
+              <input type="hidden" id="category-id">
+              <input type="hidden" id="category-key">
+              <label>Nombre singular<input id="category-label" required maxlength="50" placeholder="Ej. Documental"></label>
+              <label>Nombre plural<input id="category-plural" required maxlength="50" placeholder="Ej. Documentales"></label>
+              <label>Orden<input id="category-order" type="number" value="0"></label>
+              <label class="checkbox-label"><input id="category-active" type="checkbox" checked> Mostrar categoría</label>
+              <div class="form-actions full-field"><button class="button" type="submit">Guardar categoría</button><button class="button button-ghost" type="button" id="cancel-category">Cancelar</button></div>
+            </form>
+          </div>
+          <div id="media-admin-list" class="services-admin-list"></div>
+          <div class="service-editor" id="media-editor" hidden>
+            <h3 id="media-editor-title">Añadir contenido</h3>
+            <form id="media-form" class="admin-form-grid">
+              <input type="hidden" id="media-id">
+              <label>Tipo de contenido<select id="media-kind" required></select></label>
+              <label>Título<input id="media-title" required maxlength="120"></label>
+              <label>Género<input id="media-genre" placeholder="Acción, drama, comedia..."></label>
+              <label>Año<input id="media-year" type="number" min="1888" max="2100"></label>
+              <label class="full-field">Sinopsis<textarea id="media-synopsis" rows="4" maxlength="1500"></textarea></label>
+              <label class="full-field">URL de portada (poster)<input id="media-poster" type="url" placeholder="https://..."></label>
+              <label class="full-field">URL de imagen de fondo (opcional)<input id="media-backdrop" type="url" placeholder="https://..."></label>
+              <label class="full-field">Temporadas y episodios (solo series, un episodio por línea)<textarea id="media-episodes" rows="5" placeholder="Temporada 1 | Episodio 1 | Piloto&#10;Temporada 1 | Episodio 2 | El comienzo"></textarea></label>
+              <label>Orden<input id="media-order" type="number" value="0"></label>
+              <label class="checkbox-label"><input id="media-active" type="checkbox" checked> Mostrar en el catálogo</label>
+              <div class="form-actions full-field"><button class="button" type="submit">Guardar contenido</button><button class="button button-ghost" type="button" id="cancel-media">Cancelar</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="announcements">
+          <div class="admin-section-title"><div><span class="eyebrow">COMUNICACIÓN CON CLIENTES</span><h2>Alertas y mensajes</h2></div><button class="button button-small" id="new-announcement">+ Crear aviso</button></div>
+          <p class="admin-hint">Publica alertas, novedades, promociones y mensajes generales que aparecerán en el catálogo público.</p>
+          <div id="announcements-admin-list" class="services-admin-list"></div>
+          <div class="service-editor" id="announcement-editor" hidden>
+            <h3 id="announcement-editor-title">Nuevo aviso</h3>
+            <form id="announcement-form" class="admin-form-grid">
+              <input type="hidden" id="announcement-id">
+              <label>Tipo<select id="announcement-kind"><option value="info">Mensaje</option><option value="alert">Alerta</option><option value="update">Actualización</option><option value="promo">Promoción</option></select></label>
+              <label>Título<input id="announcement-title" required maxlength="120"></label>
+              <label class="full-field">Mensaje<textarea id="announcement-body" rows="3" required maxlength="800"></textarea></label>
+              <label>Texto del botón (opcional)<input id="announcement-button" maxlength="35" placeholder="Ver catálogo"></label>
+              <label>Enlace del botón (opcional)<input id="announcement-link" type="url" placeholder="https://..."></label>
+              <label class="checkbox-label"><input id="announcement-active" type="checkbox" checked> Publicar en el catálogo</label>
+              <div class="form-actions full-field"><button class="button" type="submit">Publicar aviso</button><button class="button button-ghost" type="button" id="cancel-announcement">Cancelar</button></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="appearance">
+          <div class="admin-section-title"><div><span class="eyebrow">PERSONALIZACIÓN</span><h2>Diseño y apariencia</h2></div></div>
+          <form id="appearance-form" class="admin-form-grid">
+            <label>Texto pequeño del inicio<input id="eyebrow-text" maxlength="70"></label>
+            <label>Título principal<input id="hero-title-admin" maxlength="100"></label>
+            <label>Nombre del apartado de contenido<input id="catalog-title" maxlength="70" placeholder="Catálogo"></label>
+            <label>URL del logotipo (opcional)<input type="url" id="logo-url" placeholder="https://..."></label>
+            <label>Texto del pie de página<input id="footer-copy" maxlength="120"></label>
+            <label>Color principal<input type="color" id="accent-color" value="#8b7cff"></label>
+            <label>Color de fondo<input type="color" id="background-color" value="#0b1020"></label>
+            <button class="button" type="submit">Guardar apariencia</button>
+          </form>
+          <p class="admin-hint">Para las imágenes, utiliza enlaces públicos HTTPS. Los cambios se reflejarán en el catálogo después de guardar.</p>
+        </section>
+        <div class="admin-footer-note">Recuerda cerrar sesión cuando termines de administrar tu catálogo.</div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

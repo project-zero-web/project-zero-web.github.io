@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Project Zero | Catálogo de anime y contenido</title>
+  <meta name="description" content="Consulta el catálogo de anime, películas y series disponibles en Project Zero. Explora títulos, busca por letra y conoce opciones de grabación.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Project Zero">
+  <link rel="canonical" href="https://zerotropico.github.io/Project-Zero/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Project Zero | Catálogo de anime y contenido">
+  <meta property="og:description" content="Explora el catálogo disponible, busca títulos por letra y consulta opciones de grabación.">
+  <meta property="og:url" content="https://zerotropico.github.io/Project-Zero/">
+  <meta property="og:site_name" content="Project Zero">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Project Zero | Catálogo de anime y contenido">
+  <meta name="twitter:description" content="Explora el catálogo disponible, busca títulos por letra y consulta opciones de grabación.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Project Zero",
+      "url": "https://zerotropico.github.io/Project-Zero/",
+      "inLanguage": "es",
+      "description": "Catálogo de anime, películas y series disponibles para consultar y grabar."
+    }
+  </script>
+  <script>
+    document.documentElement.classList.add("is-loading");
+    window.setTimeout(function () {
+      document.documentElement.classList.remove("is-loading");
+    }, 8000);
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" id="brand-mark">P</span><span id="brand-name">PROJECT ZERO</span></a>
+    <nav><a href="#catalogo" id="catalog-nav">Catálogo</a><a href="#servicios">Servicios</a><a href="#calculadora">Calculadora</a></nav>
+    <a class="button button-small" id="header-contact" href="#contacto">Contactar</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" id="hero-eyebrow">TODO EL CONTENIDO EN UN SOLO LUGAR</span>
+        <h1 id="hero-title">Explora,<br><span>elige y ven a grabarlo.</span></h1>
+        <p id="hero-description">Consulta todo el contenido disponible y descubre qué quieres grabar en tu próxima visita.</p>
+        <div class="hero-actions">
+          <a class="button" href="#catalogo">Ver catálogo <span>↗</span></a>
+          <a class="button button-ghost" id="hero-whatsapp" href="#contacto">Hablar por WhatsApp</a>
+        </div>
+        <div class="hero-note"><span class="status-dot"></span> Consulta antes de venir y elige con calma</div>
+      </div>
+      <div class="hero-carousel" id="hero-carousel" aria-label="Animes disponibles">
+        <button class="hero-carousel-slide" id="hero-carousel-slide" type="button">
+          <img id="hero-carousel-image" class="is-visible" alt="">
+          <img id="hero-carousel-image-next" alt="">
+          <span class="hero-carousel-shade"></span>
+          <span class="hero-carousel-copy">
+            <small>ANIME DISPONIBLE</small>
+            <strong id="hero-carousel-title">Cargando anime...</strong>
+            <span id="hero-carousel-meta"></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>01</strong><span>Explora el contenido</span></div>
+      <div><strong>02</strong><span>Elige lo que te gusta</span></div>
+      <div><strong>03</strong><span>Ven a grabarlo</span></div>
+    </section>
+
+    <section class="updates-strip section" id="novedades">
+      <div class="section-heading"><div><span class="eyebrow">NOVEDADES</span><h2>Información reciente</h2></div><p>Revisa avisos, cambios y mensajes importantes antes de visitar.</p></div>
+      <div id="announcements-list" class="announcements-list"><div class="empty-state">Cargando novedades...</div></div>
+    </section>
+
+    <section class="media-section section" id="catalogo">
+      <div class="section-heading"><div><span class="eyebrow">EXPLORA EL CATÁLOGO</span><h2 id="catalog-title">Catálogo</h2></div><p>Descubre todo el contenido disponible antes de venir a grabarlo.</p></div>
+      <div class="media-toolbar">
+        <input id="media-search" type="search" placeholder="Buscar en el catálogo...">
+        <select id="media-type"><option value="all">Todo el contenido</option><option value="movie">Películas</option><option value="series">Series</option></select>
+        <select id="media-genre"><option value="all">Todos los géneros</option></select>
+      </div>
+      <div class="media-alphabet" id="media-alphabet" aria-label="Filtrar catálogo por letra"></div>
+      <div id="media-rows"><div class="empty-state">Cargando catálogo audiovisual...</div></div>
+      <nav id="media-pagination" class="media-pagination" aria-label="Páginas del catálogo" hidden></nav>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="section-heading"><div><span class="eyebrow">OPCIONES DISPONIBLES</span><h2>Cómo podemos ayudarte</h2></div><p>Consulta las opciones de grabación y elige la que mejor se adapte a lo que necesitas.</p></div>
+      <div class="service-grid" id="service-list"><div class="empty-state">Cargando servicios...</div></div>
+    </section>
+
+    <section class="calculator-section section" id="calculadora">
+      <div class="calculator-intro">
+        <span class="eyebrow">CALCULADORA</span>
+        <h2>¿Cuánta capacidad<br>necesitas?</h2>
+        <p>Introduce los GB que quieres grabar y obtén una referencia inmediata del precio.</p>
+        <div class="calculator-rate">
+          <span class="price-label">PRECIO NORMAL POR GIGABYTE</span>
+          <div class="price-main"><span id="price-per-gb">—</span><small id="currency-label">CUP / GB</small></div>
+          <p id="pricing-note">El importe final se calcula automáticamente.</p>
+        </div>
+      </div>
+      <div class="calculator-card">
+        <label for="gb-input">Cantidad de GB</label>
+        <div class="gb-input-wrap"><input type="number" id="gb-input" min="1" step="1" value="8"><span>GB</span></div>
+        <div class="calculation-result"><span>PRECIO ESTIMADO</span><strong id="calculated-price">—</strong><small id="calculation-detail">Introduce una cantidad de GB.</small></div>
+        <a class="button button-full" id="calculator-contact" href="#contacto">Consultar disponibilidad <span>↗</span></a>
+        <p class="fine-print" id="calculator-disclaimer">Precio sujeto a confirmación según disponibilidad y características del servicio.</p>
+      </div>
+    </section>
+
+    <section class="contact-section section" id="contacto">
+      <div><span class="eyebrow">¿YA ELEGISTE TU CONTENIDO?</span><h2>Ven a grabar<br><span>lo que te gusta.</span></h2><p id="contact-description">Consulta disponibilidad, precios y horarios antes de visitarnos.</p></div>
+      <div class="contact-card"><span class="contact-icon">↗</span><span class="price-label">CONTACTO DIRECTO</span><h3 id="contact-name">Nuestro contacto</h3><p id="contact-phone">Número pendiente de configurar</p><p id="contact-address" class="contact-address">Dirección pendiente de configurar</p><a class="button button-full" id="contact-button" href="#" target="_blank" rel="noopener">Contactar ahora</a></div>
+    </section>
+  </main>
+  <footer id="footer"><a class="brand" href="#"><span class="brand-mark" id="footer-brand-mark">P</span><span id="footer-brand">PROJECT ZERO</span></a><span id="footer-text">© 2026. Todos los derechos reservados.</span><a href="admin.html" class="admin-link">Administración</a></footer>
+  <a class="jump-to-footer" href="#footer" aria-label="Ir al final de la página" title="Ir al final">↓</a>
+  <div class="detail-modal" id="media-detail" aria-hidden="true">
+    <div class="detail-panel">
+      <button class="detail-close" id="detail-close" aria-label="Cerrar">×</button>
+      <div id="detail-backdrop" class="detail-backdrop"></div>
+      <div class="detail-body">
+        <span class="eyebrow" id="detail-type">CONTENIDO</span>
+        <h2 id="detail-title"></h2>
+        <div class="detail-meta" id="detail-meta"></div>
+        <p id="detail-synopsis"></p>
+        <div id="detail-episodes" class="detail-episodes"></div>
+        <a class="button" id="detail-request" href="#contacto">Consultar grabación ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/config.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>
