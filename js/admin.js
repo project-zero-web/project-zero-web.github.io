@@ -203,17 +203,21 @@
   }
 
   async function init(){
-    if(!client){$("login-message").textContent="Primero configura la URL y la clave pública de Supabase en js/config.js.";return;}
-    const {data,error}=await client.from("site_settings").select("data").eq("id",1).maybeSingle();
-    if(error){toast("No se pudo cargar la identidad del negocio.");}
-    else{settings=normalizeSettings(data?.data||{});updateAdminBrand();updateAdminCatalogTitle();}
-    const {data:{session}}=await client.auth.getSession();
-    if(session)await enterApp();
-    let entered=false;
-    client.auth.onAuthStateChange((event,session)=>{
-      if(session){if(!entered){entered=true;enterApp();}}
-      else{entered=false;$("login-panel").hidden=false;$("admin-content").hidden=true;$("logout-button").hidden=true;}
-    });
+    try{
+      if(!client){$("login-message").textContent="Primero configura la URL y la clave pública de Supabase en js/config.js.";return;}
+      const {data,error}=await client.from("site_settings").select("data").eq("id",1).maybeSingle();
+      if(error){toast("No se pudo cargar la identidad del negocio.");}
+      else{settings=normalizeSettings(data?.data||{});updateAdminBrand();updateAdminCatalogTitle();}
+      const {data:{session}}=await client.auth.getSession();
+      if(session)await enterApp();
+      let entered=false;
+      client.auth.onAuthStateChange((event,session)=>{
+        if(session){if(!entered){entered=true;enterApp();}}
+        else{entered=false;$("login-panel").hidden=false;$("admin-content").hidden=true;$("logout-button").hidden=true;}
+      });
+    }finally{
+      document.documentElement.classList.remove("is-loading");
+    }
   }
   $("login-form").addEventListener("submit",async e=>{
     e.preventDefault();message($("login-message"),"Comprobando acceso...");

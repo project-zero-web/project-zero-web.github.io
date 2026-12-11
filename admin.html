@@ -1,17 +1,21 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="is-loading">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://ukdlqeabhhnzpdzuggol.supabase.co wss://ukdlqeabhhnzpdzuggol.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; media-src 'none'">
   <title>Administración | Project Zero</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/security.js"></script>
 </head>
 <body class="admin-body">
   <div class="admin-shell">
     <aside class="admin-sidebar">
-      <a class="brand" href="index.html"><span class="brand-mark" id="admin-brand-mark">M</span><span id="admin-brand-name">MEMORIAS USB</span></a>
+      <a class="brand" href="index.html"><span class="brand-mark" id="admin-brand-mark">P</span><span id="admin-brand-name">PROJECT ZERO</span></a>
       <div class="sidebar-caption">PANEL DE CONTROL</div>
       <a class="sidebar-link active" href="#dashboard">▦ <span>Resumen</span></a>
       <a class="sidebar-link" href="#general">⚙ <span>Datos del negocio</span></a>
