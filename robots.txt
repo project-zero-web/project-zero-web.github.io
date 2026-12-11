@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zerotropico.github.io/Project-Zero/sitemap.xml
+Sitemap: https://project-zero-web.github.io/sitemap.xml
